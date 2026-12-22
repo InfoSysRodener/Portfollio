@@ -1,0 +1,158 @@
+:root { color-scheme: light; --ink: #18233f; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 500 16px/1.35 'Rethink Sans Variable', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- The foam ---- */
+.app {
+  --deep: color-mix(in oklab, var(--foam), #050a24 58%);
+  --floor: color-mix(in oklab, var(--foam), #050a24 40%);
+  --lip: color-mix(in oklab, var(--foam), #fff 38%);
+  --press: color-mix(in oklab, var(--foam), #050a24 16%);
+}
+.board {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(circle at 50% 60%, var(--floor) 0 20%, transparent 29%),
+    radial-gradient(circle at 50% 50%, var(--deep) 0 35%, transparent 36.5%),
+    radial-gradient(circle at 50% 53.5%, var(--lip) 0 36.5%, transparent 38.5%),
+    radial-gradient(circle at 50% 48.5%, var(--press) 0 37%, transparent 44%),
+    var(--foam);
+  background-size: var(--p) var(--p);
+  transition: background-color .4s;
+}
+
+/* ---- Charms ---- */
+.charm {
+  position: absolute; left: 0; top: 0;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  cursor: grab;
+  transition: transform .42s cubic-bezier(.3, 1.45, .5, 1);
+  outline: none;
+}
+.charm.held { transition: none; cursor: grabbing; }
+.holding, .holding a { cursor: grabbing; }
+.skin {
+  position: absolute;
+  --side: color-mix(in oklab, var(--c), #0a1030 34%);
+  --light: color-mix(in oklab, var(--c), #fff 45%);
+  color: var(--ink);
+  rotate: var(--tilt);
+  filter: drop-shadow(0 calc(var(--p) * .07) calc(var(--p) * .06) rgb(5 10 36 / .42));
+  transition: scale .2s cubic-bezier(.3, 1.6, .5, 1), translate .2s, filter .2s;
+}
+.skin.dark { color: #fff; }
+.held .skin {
+  scale: 1.05; translate: 0 calc(var(--p) * -.16);
+  filter: drop-shadow(0 calc(var(--p) * .38) calc(var(--p) * .2) rgb(5 10 36 / .38));
+}
+.popped .skin { animation: pop .38s ease-out; }
+@keyframes pop { 30% { scale: 1.07 .9; } 60% { scale: .97 1.04; } }
+.charm:focus-visible::after {
+  content: ''; position: absolute; inset: -3px; border: 3px solid #fff; border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.body { position: absolute; left: 0; top: 0; overflow: visible; }
+.side path { fill: var(--side); }
+.face { fill: var(--c); }
+.groove, .rim, .shine { fill: none; stroke-linejoin: round; }
+.groove { stroke: color-mix(in oklab, var(--c), #0a1030 13%); }
+.rim { stroke: color-mix(in oklab, var(--c), #fff 16%); }
+.shine { stroke: var(--light); opacity: .8; }
+
+/* Letters and headings are solid lettering with a thick side. */
+.glyph {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 400 calc(var(--p) * 3.75)/.8 'Bagel Fat One', system-ui; color: var(--c); white-space: nowrap;
+  --d: calc(var(--p) * .05);
+  text-shadow:
+    0 calc(var(--d) * -.5) 0 var(--light),
+    0 var(--d) 0 var(--side), 0 calc(var(--d) * 2) 0 var(--side), 0 calc(var(--d) * 3) 0 var(--side), 0 calc(var(--d) * 4) 0 var(--side);
+}
+h2.glyph { font-size: calc(var(--p) * 1.95); place-items: center start; --d: calc(var(--p) * .035); }
+.medium .letter .glyph { font-size: calc(var(--p) * 2.65); }
+.narrow .letter .glyph { font-size: calc(var(--p) * 1.62); }
+.narrow h2.glyph { font-size: calc(var(--p) * 1.36); }
+
+.icon { position: absolute; inset: 0 0 6%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; color: inherit; text-decoration: none; }
+.icon svg { width: 42%; fill: currentColor; }
+.icon span { font-size: max(11px, calc(var(--p) * .225)); font-weight: 700; line-height: 1; }
+a.icon span { text-decoration: underline; text-underline-offset: .15em; }
+
+.doodle { position: absolute; inset: 0 0 6%; width: 100%; height: 94%; fill: var(--ink); stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.doodle circle { stroke: none; }
+.doodle path { fill: none; }
+
+/* Text inside charms scales with the holes. */
+.words, .photo-in, .build-in, .job-in { position: absolute; inset: 0; font-size: calc(var(--p) * .29); }
+.words { display: grid; place-items: center start; padding: 0 calc(var(--p) * .4) calc(var(--p) * .1); font-weight: 700; font-size: calc(var(--p) * .36); line-height: 1.2; }
+.words.big { padding: calc(var(--p) * .4) calc(var(--p) * .5) calc(var(--p) * .7); font-size: calc(var(--p) * .41); line-height: 1.27; font-weight: 600; }
+h3 { font: 400 calc(var(--p) * .52)/1.05 'Bagel Fat One', system-ui; }
+h3 a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .14em; }
+h3 a:hover { text-decoration-thickness: .14em; }
+.stack { font-weight: 700; }
+
+.photo-in { display: flex; flex-direction: column; gap: calc(var(--p) * .08); padding: calc(var(--p) * .3) calc(var(--p) * .3) calc(var(--p) * .38); }
+.photo-in img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: calc(var(--p) * .2); margin-bottom: calc(var(--p) * .08); box-shadow: 0 0 0 calc(var(--p) * .04) color-mix(in oklab, var(--c), #0a1030 25%); pointer-events: none; }
+.build-in { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--p) * .1); padding: 0 calc(var(--p) * .5) calc(var(--p) * .1); }
+.job-in { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--p) * .1); padding: 0 calc(var(--p) * .65) calc(var(--p) * .1); }
+.job-in header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: 1em; }
+.job-in header span { font-weight: 700; }
+
+.mail-in { position: absolute; inset: calc(var(--p) * .18) calc(var(--p) * .18) calc(var(--p) * .28); color: var(--ink); display: grid; place-items: end center; padding-bottom: calc(var(--p) * .35); }
+.mail-in svg { position: absolute; inset: 0; width: 100%; height: 78%; fill: none; stroke: color-mix(in oklab, var(--c), #0a1030 45%); stroke-width: 4; }
+.mail-in path { vector-effect: non-scaling-stroke; }
+.mail-in span { position: relative; font-weight: 800; font-size: calc(var(--p) * .47); }
+
+.narrow .words { font-size: calc(var(--p) * .37); }
+.narrow .words.big { font-size: calc(var(--p) * .45); }
+.narrow :is(.photo-in, .build-in, .job-in) { font-size: calc(var(--p) * .32); }
+.narrow .mail-in span { font-size: calc(var(--p) * .33); }
+.medium .mail-in span { font-size: calc(var(--p) * .42); }
+
+/* Where a held charm will land. */
+.ghost {
+  position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .15s;
+  background: radial-gradient(circle, transparent 35%, #fff 36.5% 42%, transparent 43.5%);
+  background-size: var(--p) var(--p);
+}
+.holding .ghost { opacity: .95; }
+
+/* ---- The strap ---- */
+.strap {
+  position: fixed; z-index: 50; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); translate: -50%;
+  display: flex; align-items: center; gap: 2px; padding: 5px 34px; border-radius: 99px;
+  background:
+    radial-gradient(circle at 18px 50%, #c3cad9 0 3px, #fff 3.500px 8px, transparent 8.500px),
+    radial-gradient(circle at calc(100% - 18px) 50%, #c3cad9 0 3px, #fff 3.500px 8px, transparent 8.500px),
+    var(--ink);
+  box-shadow: 0 4px 0 #0a1126, 0 12px 22px rgb(5 10 36 / .4);
+}
+.strap button {
+  min-height: 44px; padding: 0 13px; border: 0; border-radius: 99px; background: none; color: #fff;
+  font: 700 15px/1 'Rethink Sans Variable', system-ui; cursor: pointer; white-space: nowrap;
+}
+.strap button:hover { background: rgb(255 255 255 / .14); }
+.strap button:focus-visible { outline: 3px solid #ffd043; outline-offset: -3px; }
+.strap .foam { padding: 0 10px; }
+.strap i { display: block; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2.500px #fff; }
+.strap .reset { color: var(--ink); background: #ffd043; }
+.strap .reset:hover { background: #ffdf7d; }
+@media (max-width: 520px) {
+  .strap { padding: 4px 8px; background: var(--ink); gap: 0; }
+  .strap button { padding: 0 9px; font-size: 14px; }
+}
+
+/* The name drops into the holes once, on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .letter { animation: drop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes drop { from { translate: 0 -70px; scale: 1.25; opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .charm, .skin, .board { transition: none; }
+  .popped .skin { animation: none; }
+}
