@@ -12,7 +12,7 @@ const gh = 'https://github.com/InfoSysRodener/'
 
 type Base = { id: string; color: string; tilt?: number; shape?: Shape }
 export type Charm = Base & (
-  | { kind: 'letter'; text: string }
+  | { kind: 'word'; text: string }
   | { kind: 'heading'; text: string }
   | { kind: 'icon'; icon: string; label: string; href?: string }
   | { kind: 'toy'; toy: 'heart' | 'face' | 'star' }
@@ -28,17 +28,14 @@ const c = {
   mint: '#86e0b8', orange: '#ff9a3d', lilac: '#c9b6ff',
 }
 
-const letters = (word: string, row: string, colors: string[]): Charm[] =>
-  [...word].map((text, i) => ({ id: `${row}${i}`, kind: 'letter', text, color: colors[i % colors.length], tilt: [-3, 2, -1, 3, -2, 1, 3][i] }))
-
 const skill = (icon: string, label: string, color: string, shape: Shape, tilt = 0): Charm =>
   ({ id: icon, kind: 'icon', icon, label, color, shape, tilt })
 
 export const charms: Charm[] = [
-  ...letters('Rodener', 'a', [c.white, c.yellow, c.red, c.pink, c.mint, c.white, c.orange]),
-  ...letters('Dajes', 'b', [c.pink, c.white, c.yellow, c.mint, c.red]),
+  { id: 'rodener', kind: 'word', text: 'Rodener', color: c.white },
+  { id: 'dajes', kind: 'word', text: 'Dajes', color: c.yellow },
   { id: 'intro', kind: 'note', big: true, shape: 'bubble', color: c.white, text: 'Hi! I’m a web developer from Caloocan City, Philippines. I build interfaces and 3D for the browser, and the backends behind them.' },
-  { id: 'hint', kind: 'note', shape: 'round', color: c.yellow, tilt: -2, text: 'Pull a charm out and pop it in anywhere.', touchText: 'Press and hold a charm, then drag it.' },
+  { id: 'hint', kind: 'note', shape: 'round', color: c.pink, tilt: -2, text: 'Pull a charm out and pop it in anywhere.', touchText: 'Press and hold a charm, then drag it.' },
   { id: 'heart', kind: 'toy', toy: 'heart', shape: 'heart', color: c.red, tilt: 8 },
   { id: 'face', kind: 'toy', toy: 'face', shape: 'flower', color: c.yellow, tilt: -6 },
 

@@ -36,7 +36,7 @@ function Title({ href, children }: { href?: string; children: ReactNode }) {
 
 function Inside({ charm }: { charm: Charm }) {
   switch (charm.kind) {
-    case 'letter':
+    case 'word':
       return <span className="glyph" aria-hidden="true">{charm.text}</span>
     case 'heading':
       return <h2 className="glyph">{charm.text}</h2>
@@ -87,11 +87,11 @@ function Inside({ charm }: { charm: Charm }) {
 }
 
 export const nameOf = (c: Charm) =>
-  'title' in c ? c.title : 'label' in c ? c.label : c.kind === 'letter' ? `Letter ${c.text}`
+  'title' in c ? c.title : 'label' in c ? c.label
     : c.kind === 'toy' ? c.toy : c.kind === 'mail' ? 'Email' : c.kind === 'note' ? 'Note' : c.text
 
 export function CharmView({ charm, w, h, p }: { charm: Charm; w: number; h: number; p: number }) {
-  const moulded = charm.kind !== 'letter' && charm.kind !== 'heading'
+  const moulded = charm.kind !== 'word' && charm.kind !== 'heading'
   const inset = p * 0.09
   return (
     <div

@@ -2,9 +2,6 @@
 export type Box = [x: number, y: number, w: number, h: number]
 export type Layout = { cols: number; rows: number; places: Record<string, Box> }
 
-const row = (id: string, count: number, x: number, y: number, w: number, h: number) =>
-  Object.fromEntries(Array.from({ length: count }, (_, i) => [`${id}${i}`, [x + i * w, y, w, h] as Box]))
-
 const skillIds = ['threejs', 'react', 'typescript', 'nextjs', 'glsl', 'vue', 'tailwind', 'javascript', 'blender', 'nodejs', 'gsap', 'laravel', 'firebase', 'nuxt', 'aws', 'vite', 'mongodb', 'mysql', 'git']
 
 /** Scatter the skills over the given spots, in order. */
@@ -14,8 +11,8 @@ const skills = (spots: [number, number][]) =>
 const wide: Layout = {
   cols: 24, rows: 64,
   places: {
-    ...row('a', 7, 1, 1, 3, 3), ...row('b', 5, 1, 5, 3, 3),
-    heart: [22, 2, 1, 1], intro: [17, 5, 6, 5], hint: [2, 9, 6, 2], face: [11, 9, 2, 2],
+    rodener: [1, 1, 20, 4], dajes: [1, 5, 14, 4],
+    heart: [22, 2, 1, 1], intro: [17, 6, 6, 5], hint: [9, 10, 6, 2], face: [3, 10, 2, 2],
     'h-skills': [1, 13, 6, 2],
     ...skills([[9, 13], [12, 14], [15, 13], [18, 14], [21, 13], [1, 16], [4, 17], [7, 16], [10, 17], [13, 16], [16, 17], [19, 16], [2, 20], [5, 19], [8, 20], [11, 19], [14, 20], [17, 19], [20, 20]]),
     'h-work': [1, 24, 5, 2],
@@ -31,8 +28,8 @@ const wide: Layout = {
 const medium: Layout = {
   cols: 14, rows: 88,
   places: {
-    ...row('a', 7, 0, 1, 2, 2), ...row('b', 5, 0, 4, 2, 2),
-    heart: [12, 4, 1, 1], intro: [6, 7, 7, 5], hint: [1, 7, 4, 2], face: [2, 10, 2, 2],
+    rodener: [0, 1, 14, 3], dajes: [0, 4, 10, 3],
+    heart: [12, 5, 1, 1], intro: [6, 8, 7, 5], hint: [1, 8, 4, 2], face: [2, 11, 2, 2],
     'h-skills': [1, 14, 6, 2],
     ...skills([[8, 14], [11, 15], [1, 17], [4, 18], [7, 17], [10, 18], [1, 20], [4, 21], [7, 20], [10, 21], [2, 23], [5, 24], [8, 23], [11, 24], [0, 26], [3, 27], [6, 26], [9, 27], [12, 27]]),
     'h-work': [1, 31, 5, 2],
@@ -47,7 +44,7 @@ const medium: Layout = {
 const narrow: Layout = {
   cols: 8, rows: 116,
   places: {
-    ...row('a', 7, 0, 1, 1, 2), ...row('b', 5, 0, 3, 1, 2),
+    rodener: [0, 1, 8, 2], dajes: [0, 3, 6, 2],
     heart: [6, 3, 1, 1], intro: [0, 6, 8, 5], hint: [0, 12, 5, 2], face: [6, 12, 2, 2],
     'h-skills': [0, 15, 5, 2],
     ...skills([[6, 15], [0, 18], [3, 17], [6, 18], [1, 20], [3, 20], [6, 21], [0, 23], [2, 23], [5, 23], [0, 26], [3, 25], [6, 26], [1, 28], [4, 28], [6, 29], [0, 31], [3, 30], [6, 32]]),

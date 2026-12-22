@@ -67,15 +67,16 @@ h1, h2, h3, p { margin: 0; }
 /* Letters and headings are solid lettering with a thick side. */
 .glyph {
   position: absolute; inset: 0; display: grid; place-items: center;
-  font: 400 calc(var(--p) * 3.75)/.8 'Bagel Fat One', system-ui; color: var(--c); white-space: nowrap;
+  font: 400 calc(var(--p) * 4.9)/.8 'Bagel Fat One', system-ui; color: var(--c); white-space: nowrap;
   --d: calc(var(--p) * .05);
   text-shadow:
     0 calc(var(--d) * -.5) 0 var(--light),
     0 var(--d) 0 var(--side), 0 calc(var(--d) * 2) 0 var(--side), 0 calc(var(--d) * 3) 0 var(--side), 0 calc(var(--d) * 4) 0 var(--side);
 }
 h2.glyph { font-size: calc(var(--p) * 1.95); place-items: center start; --d: calc(var(--p) * .035); }
-.medium .letter .glyph { font-size: calc(var(--p) * 2.65); }
-.narrow .letter .glyph { font-size: calc(var(--p) * 1.62); }
+.medium .word .glyph { font-size: calc(var(--p) * 3.38); }
+.narrow .word .glyph { font-size: calc(var(--p) * 1.9); }
+.word .glyph { place-items: center start; }
 .narrow h2.glyph { font-size: calc(var(--p) * 1.36); }
 
 .icon { position: absolute; inset: 0 0 6%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; color: inherit; text-decoration: none; }
@@ -149,7 +150,7 @@ h3 a:hover { text-decoration-thickness: .14em; }
 
 /* The name drops into the holes once, on load. */
 @media (prefers-reduced-motion: no-preference) {
-  .letter { animation: drop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
+  .word { animation: drop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i) * 140ms); }
   @keyframes drop { from { translate: 0 -70px; scale: 1.25; opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) {

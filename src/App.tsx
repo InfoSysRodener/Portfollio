@@ -48,7 +48,7 @@ export default function App() {
   const [said, say] = useState('')
   const order = useRef(10)
 
-  useLayoutEffect(() => { setSpots({ ...home, ...read(`spots-${layout.name}`) }) }, [home, layout.name])
+  useLayoutEffect(() => { setSpots({ ...home, ...read(`places-${layout.name}`) }) }, [home, layout.name])
   useEffect(() => { write('foam-colour', foam) }, [foam])
 
   const size = useCallback((id: string): Box => layout.places[id], [layout])
@@ -74,7 +74,7 @@ export default function App() {
   const place = useCallback((id: string, spot: Spot) => {
     setSpots(prev => {
       const next = { ...prev, [id]: spot }
-      write(`spots-${layout.name}`, next)
+      write(`places-${layout.name}`, next)
       return next
     })
   }, [layout.name])
@@ -213,7 +213,7 @@ export default function App() {
 
   const reset = () => {
     setSpots(home)
-    try { localStorage.removeItem(`spots-${layout.name}`) } catch { /* private window */ }
+    try { localStorage.removeItem(`places-${layout.name}`) } catch { /* private window */ }
     say('Every charm is back where it started')
   }
   const go = (id: string) => {

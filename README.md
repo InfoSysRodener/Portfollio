@@ -1,6 +1,6 @@
 # Portfollio
 
-The portfolio of Rodener Dajes, built as one big sheet of foam full of holes. Every letter, skill, project and job is a rubber charm you can pull out, drag and pop into other holes.
+The portfolio of Rodener Dajes, built as one big sheet of foam full of holes. Every name, skill, project and job is a rubber charm you can pull out, drag and pop into other holes.
 
 ## Run it
 
