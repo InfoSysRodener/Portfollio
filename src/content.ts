@@ -25,7 +25,7 @@ export type Charm = Base & (
 
 const c = {
   red: '#f2553d', yellow: '#ffd043', white: '#ffffff', pink: '#ffa3c7',
-  mint: '#86e0b8', ink: '#18233f', orange: '#ff9a3d', lilac: '#c9b6ff',
+  mint: '#86e0b8', orange: '#ff9a3d', lilac: '#c9b6ff',
 }
 
 const letters = (word: string, row: string, colors: string[]): Charm[] =>
@@ -43,7 +43,7 @@ export const charms: Charm[] = [
   { id: 'face', kind: 'toy', toy: 'face', shape: 'flower', color: c.yellow, tilt: -6 },
 
   { id: 'h-skills', kind: 'heading', text: 'Skills', color: c.white },
-  skill('threejs', 'Three.js', c.ink, 'hex', -4),
+  skill('threejs', 'Three.js', c.white, 'hex', -4),
   skill('react', 'React', '#7fe0fb', 'flower', 3),
   skill('typescript', 'TypeScript', '#3178c6', 'round', -3),
   skill('nextjs', 'Next.js', c.white, 'circle', 4),
@@ -57,7 +57,7 @@ export const charms: Charm[] = [
   skill('laravel', 'Laravel', '#ff8577', 'round', -4),
   skill('firebase', 'Firebase', '#ffca28', 'star', 4),
   skill('nuxt', 'Nuxt', '#5fe8b0', 'circle', -3),
-  skill('aws', 'AWS', c.ink, 'round', 3),
+  skill('aws', 'AWS', '#ffb84d', 'round', 3),
   skill('vite', 'Vite', '#c9b6ff', 'flower', -4),
   skill('mongodb', 'MongoDB', '#8fdc92', 'circle', 4),
   skill('mysql', 'MySQL', '#a9d0f5', 'round', -2),
@@ -84,6 +84,6 @@ export const charms: Charm[] = [
 
   { id: 'h-contact', kind: 'heading', text: 'Say hello', color: c.white },
   { id: 'mail', kind: 'mail', shape: 'round', color: c.yellow, tilt: -2 },
-  { id: 'github', kind: 'icon', icon: 'github', label: 'GitHub', color: c.ink, shape: 'circle', tilt: 5, href: gh },
+  { id: 'github', kind: 'icon', icon: 'github', label: 'GitHub', color: c.white, shape: 'circle', tilt: 5, href: gh },
   { id: 'linkedin', kind: 'icon', icon: 'linkedin', label: 'LinkedIn', color: '#0a66c2', shape: 'round', tilt: -4, href: 'https://www.linkedin.com/in/rodener-dajes-92168b1b2/' },
 ]

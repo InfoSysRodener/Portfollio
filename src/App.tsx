@@ -7,6 +7,7 @@ type Spot = [x: number, y: number]
 type Spots = Record<string, Spot>
 
 const foams = [
+  { name: 'Black', color: '#222327' },
   { name: 'Pool', color: '#2f7de1' },
   { name: 'Guava', color: '#ef5f78' },
   { name: 'Fern', color: '#2f9a68' },
@@ -42,13 +43,13 @@ export default function App() {
   const home = useMemo<Spots>(() =>
     Object.fromEntries(Object.entries(layout.places).map(([id, b]) => [id, [b[0], b[1]]])), [layout.name])
   const [spots, setSpots] = useState<Spots>(home)
-  const [foam, setFoam] = useState<number>(() => (read('foam') ?? 0) % foams.length)
+  const [foam, setFoam] = useState<number>(() => (read('foam-colour') ?? 0) % foams.length)
   const [held, setHeld] = useState<string | null>(null)
   const [said, say] = useState('')
   const order = useRef(10)
 
   useLayoutEffect(() => { setSpots({ ...home, ...read(`spots-${layout.name}`) }) }, [home, layout.name])
-  useEffect(() => { write('foam', foam) }, [foam])
+  useEffect(() => { write('foam-colour', foam) }, [foam])
 
   const size = useCallback((id: string): Box => layout.places[id], [layout])
 
